@@ -2,35 +2,33 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Guess the Football Player</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <div class="container">
-    <h1>Guess the Football Player</h1>
-    <div id="game">
-      <p><strong>Your Player:</strong> (Keep it secret!)</p>
-      <p><strong>AI has chosen its player.</strong></p>
+    <h1>⚽ Guess the Football Player</h1>
+    <p><strong>Your Player:</strong> (Keep it secret!)</p>
+    <p><strong>AI has chosen its player.</strong></p>
 
-      <div id="question-section">
-        <input type="text" id="question-input" placeholder="Ask a yes/no question..." />
-        <button onclick="askQuestion()">Ask</button>
-      </div>
+    <div id="question-section">
+      <input type="text" id="question-input" placeholder="Ask a yes/no question or make a guess...">
+      <button onclick="askQuestion()">Submit</button>
+    </div>
 
-      <div id="log">
-        <h3>Game Log</h3>
-        <ul id="log-list"></ul>
-      </div>
+    <div id="ai-question">
+      <p><strong>AI's Question:</strong> <span id="ai-question-text"></span></p>
+      <button onclick="answerAI('Yes')">Yes</button>
+      <button onclick="answerAI('No')">No</button>
+    </div>
 
-      <div id="guess-section">
-        <input type="text" id="guess-input" placeholder="Make a guess..." />
-        <button onclick="makeGuess()">Guess</button>
-      </div>
+    <div id="log">
+      <h3>Game Log</h3>
+      <ul id="log-list"></ul>
     </div>
   </div>
-
   <script src="script.js"></script>
 </body>
 </html>

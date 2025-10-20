@@ -1,5 +1,5 @@
 
-const aiPlayer = "Kylian Mbappé"; // Example AI player
+const aiPlayer = "Kylian Mbappé";
 let userAnswers = [];
 let aiQuestions = [
   "Is your player a forward?",
@@ -8,18 +8,22 @@ let aiQuestions = [
   "Is your player from Spain?"
 ];
 let aiAsked = [];
+let awaitingAIResponse = false;
 
 function askQuestion() {
-  const question = document.getElementById("question-input").value;
-  if (!question) return;
+  const input = document.getElementById('question-input');
+  const question = input.value.trim();
+  if (!question || awaitingAIResponse) return;
 
   log(`You asked: "${question}"`);
-  document.getElementById("question-input").value = "";
+  input.value = "";
 
+  // AI responds immediately
   const aiResponse = Math.random() > 0.5 ? "Yes" : "No";
   log(`AI answers: ${aiResponse}`);
   userAnswers.push({ question, answer: aiResponse });
 
+  // AI's turn to ask
   aiTurn();
 }
 
@@ -29,33 +33,22 @@ function aiTurn() {
     log("AI has no more questions.");
     return;
   }
-
   aiAsked.push(question);
-  log(`AI asks: "${question}"`);
-
-  const userResponse = prompt(`AI asks: "${question}" (Yes/No)`);
-  if (userResponse) {
-    log(`You answered: ${userResponse}`);
-  }
+  document.getElementById('ai-question-text').textContent = question;
+  awaitingAIResponse = true;
 }
 
-function makeGuess() {
-  const guess = document.getElementById("guess-input").value;
-  if (!guess) return;
-
-  log(`You guessed: ${guess}`);
-  if (guess.toLowerCase() === aiPlayer.toLowerCase()) {
-    log("🎉 You guessed correctly! You win!");
-  } else {
-    log("❌ Incorrect guess.");
-  }
-
-  document.getElementById("guess-input").value = "";
+function answerAI(response) {
+  if (!awaitingAIResponse) return;
+  log(`AI asked: "${document.getElementById('ai-question-text').textContent}"`);
+  log(`You answered: ${response}`);
+  document.getElementById('ai-question-text').textContent = "";
+  awaitingAIResponse = false;
 }
 
 function log(message) {
-  const logList = document.getElementById("log-list");
-  const item = document.createElement("li");
+  const logList = document.getElementById('log-list');
+  const item = document.createElement('li');
   item.textContent = message;
   logList.appendChild(item);
 }

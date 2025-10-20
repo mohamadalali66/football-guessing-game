@@ -1,7 +1,6 @@
 
 let userAnswers = [];
-let aiPlayer = "Kylian Mbappé"; // Placeholder
-let candidates = ["Kylian Mbappé", "Erling Haaland", "Harry Kane", "Vinícius Júnior", "Jude Bellingham"];
+let aiPlayer = "Lionel Messi"; // Placeholder for global player database
 
 function submitInput() {
   const input = document.getElementById("input-bar").value;
@@ -11,32 +10,22 @@ function submitInput() {
   document.getElementById("input-bar").value = "";
 
   // Simulate AI response
-  let aiResponse = "Yes";
-  if (input.toLowerCase().includes("guess")) {
-    const guess = input.split("guess")[1].trim();
-    if (guess.toLowerCase() === aiPlayer.toLowerCase()) {
-      aiResponse = `🎉 Correct! AI's player was ${aiPlayer}.`;
-    } else {
-      aiResponse = `❌ No, my player is not ${guess}.`;
-    }
-  } else {
-    aiResponse = Math.random() > 0.5 ? "Yes" : "No";
-  }
+  let aiResponse = generateAIResponse(input);
   log(`AI: ${aiResponse}`);
 
-  // AI asks a question
-  const aiQuestion = generateAIQuestion();
+  // Simulate AI question
+  let aiQuestion = generateAIQuestion();
   log(`AI asks: ${aiQuestion}`);
 }
 
+function generateAIResponse(input) {
+  // Placeholder logic for intelligent response
+  return input.toLowerCase().includes("messi") ? "Yes" : "No";
+}
+
 function generateAIQuestion() {
-  const questions = [
-    "Is your player a forward?",
-    "Does your player play in the Premier League?",
-    "Is your player older than 30?",
-    "Is your player from Spain?"
-  ];
-  return questions[Math.floor(Math.random() * questions.length)];
+  // Placeholder for LLM-generated question
+  return "Is your player currently playing in Europe?";
 }
 
 function log(message) {
